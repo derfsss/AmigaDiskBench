@@ -9,9 +9,10 @@
 #define XSTR(x) #x
 #define STR(x) XSTR(x)
 
-#define VERSION 2
-#define MINOR 10
-#define APP_DATE "10.09.2026"
+/* The minor number is the number of commits in the repository */
+#define VERSION 3
+#define MINOR 74
+#define APP_DATE "30.12.2026"
 #define APP_TITLE "AmigaDiskBench"
 #define VERSION_STR STR(VERSION) "." STR(MINOR)
 #define APP_VERSION_STR VERSION_STR

@@ -1,0 +1,4 @@
+# Files that are used on AmigaOS keep their line endings on every system
+AutoInstall text eol=lf
+*.readme text eol=lf
+*.viz text eol=lf

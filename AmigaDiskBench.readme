@@ -1,4 +1,4 @@
-AmigaDiskBench v2.10
+AmigaDiskBench v3.74
 ====================
 
 AmigaDiskBench is a modern, high-performance disk benchmarking utility
@@ -142,9 +142,8 @@ Installation
 ------------
 1. Extract AmigaDiskBench.lha to a location of your choice (e.g., Work:).
    This creates an AmigaDiskBench drawer containing the executable, icons,
-   readme, visualization profiles, and an AutoInstall script.
-2. AutoInstall (optional): Double-click or "Execute AutoInstall" from a Shell
-   to copy the application and visualization profiles to SYS:Utilities/.
+   readme and visualization profiles.
+2. AutoInstall, beside the drawer, is for AmiUpdate. You don't need it.
 3. The application requires at least one valid .viz file in the Visualizations/
    folder to start.
 4. Launch AmigaDiskBench from the icon.
@@ -439,7 +438,24 @@ Authors
 Version History
 ---------------
 
-v2.8 (Current)
+v3.74 (Current)
+- "Export to Text": the columns are as wide as their longest entry, so the
+  table lines up (reported by jabirulo).
+- S.M.A.R.T.: the names of 41 more attributes are back. They were in v2.9 and
+  missing in v2.10.
+- AmiUpdate: AutoInstall is in the root of the archive, where AmiUpdate looks
+  for it (reported by nbache), and an update keeps your icon.
+- The minor version number is now the number of commits in the source.
+
+v2.10
+- S.M.A.R.T. through HD_SCSICMD: the signature was written to the wrong ATA
+  registers, so drives could refuse the command (thanks to AlfredOne).
+
+v2.9
+- Random and mixed tests did no I/O on some filesystems; fixed.
+- Many fixes for crashes, memory leaks and the charts.
+
+v2.8
 - Fixed: Hard freeze on startup caused by shared Chooser label list between
   Benchmark and Drive Health tabs. The health chooser was not detached before
   the drive list was rebuilt, causing input.device to walk freed nodes during

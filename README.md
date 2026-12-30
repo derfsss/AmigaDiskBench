@@ -92,8 +92,8 @@ Inspect the physical and logical structure of your storage:
 
 ## Installation
 
-1.  Extract `AmigaDiskBench.lha` to a location of your choice (e.g., `Work:`). This creates an `AmigaDiskBench` drawer containing the executable, icons, readme, visualization profiles, and an AutoInstall script.
-2.  **AutoInstall** (optional): Double-click or `Execute AutoInstall` from a Shell to copy the application and visualization profiles to `SYS:Utilities/`.
+1.  Extract `AmigaDiskBench.lha` to a location of your choice (e.g., `Work:`). This creates an `AmigaDiskBench` drawer containing the executable, icons, readme and visualization profiles.
+2.  `AutoInstall`, beside the drawer, is for AmiUpdate. You don't need it.
 3.  The application requires at least one valid `.viz` file in the `Visualizations/` folder to start.
 4.  Launch `AmigaDiskBench` from the icon.
 
@@ -347,7 +347,14 @@ make dist-lha
 
 ## Version History
 
-### v2.10 (Current)
+### v3.74 (Current)
+- **Export to Text**: the columns are as wide as their longest entry, so the table lines up (reported by jabirulo).
+- **S.M.A.R.T.**: the names of 41 more attributes are back. They were in the v2.9 binary release and missing in v2.10.
+- **AmiUpdate**: `AutoInstall` is in the root of the archive, where AmiUpdate looks for it (reported by nbache), and an update keeps the user's icon.
+- The source builds from a fresh clone; the AmiUpdate helper is now part of it.
+- The minor version number is the number of commits in the repository.
+
+### v2.10
 - **S.M.A.R.T. signature written to the wrong ATA registers** (thanks to @alfredone): the 0x4F/0xC2 SMART signature was placed in LBA Low/LBA Mid instead of LBA Mid/LBA High, in both the 16-byte and 12-byte ATA PASS-THROUGH CDBs. Per SAT, the 16-byte CDB carries LBA Mid at byte 10 and LBA High at byte 12; the 12-byte CDB carries them at bytes 6 and 7. With the signature one register too low, drives were entitled to abort the command, so the HD_SCSICMD S.M.A.R.T. tier could not work on SAT-compliant drivers.
 - Everything listed under v2.9 below, which shipped as a binary release but whose sources were never published; they are included in this release.
 
