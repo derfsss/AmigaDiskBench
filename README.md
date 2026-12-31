@@ -66,7 +66,7 @@ Automate your benchmarking workflow:
 - **Progress Tracking**: Dedicated Fuel Gauge to track overall batch progress.
 
 ### 6. History & Data Management
-- **Persistent Storage**: All results are automatically saved to `AmigaDiskBench_History.csv`.
+- **Persistent Storage**: All results are automatically saved to `bench_history.csv` in the program's drawer. Preferences can name another file.
 - **Comparison**: Select any two results to generate a delta report (Speedup/Slowdown %).
 - **Export**: Export specific datasets to CSV for external analysis.
 - **Reports**: Generate global summary reports of all test activity.
@@ -92,10 +92,13 @@ Inspect the physical and logical structure of your storage:
 
 ## Installation
 
-1.  Extract `AmigaDiskBench.lha` to a location of your choice (e.g., `Work:`). This creates an `AmigaDiskBench` drawer containing the executable, icons, readme and visualization profiles.
-2.  `AutoInstall`, beside the drawer, is for AmiUpdate. You don't need it.
-3.  The application requires at least one valid `.viz` file in the `Visualizations/` folder to start.
-4.  Launch `AmigaDiskBench` from the icon.
+Double-click `Install_AmigaDiskBench` and follow the pages. An earlier version is found and updated. Your results, your settings and your own visualization profiles stay.
+
+To copy the files yourself instead, press **Unpack...** in the installer. The text `Manual installation.txt` then explains where each file belongs.
+
+To remove it, double-click the Uninstall icon in its drawer.
+
+The program needs at least one valid `.viz` file in the drawer `Visualizations`.
 
 ## Visualization Profile Format
 
