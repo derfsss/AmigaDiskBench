@@ -236,6 +236,24 @@ static float GetYValue(BenchResult *res, VizYSource src)
 }
 
 /**
+ * @brief TRUE if the history list has the result with this ID.
+ *
+ * A finished benchmark is in the session list and, once it is saved, in the
+ * history too. The charts read both lists and must count it only once.
+ */
+static BOOL IsInHistory(const char *result_id)
+{
+    struct Node *node;
+    for (node = IExec->GetHead(&ui.history_labels); node; node = IExec->GetSucc(node)) {
+        BenchResult *res = NULL;
+        IListBrowser->GetListBrowserNodeAttrs(node, LBNA_UserData, &res, TAG_DONE);
+        if (res && strcmp(res->result_id, result_id) == 0)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+/**
  * @brief Collects and filters benchmark results from the history and session lists.
  *
  * Profile-driven: uses the active VizProfile for grouping, filtering, Y source,
@@ -261,6 +279,10 @@ static uint32 CollectVizData(VizData *vd)
 
                 /* On-screen date filter (history list only) */
                 if (l == 0 && !IsDateInRange(res->timestamp, filter_date))
+                    match = FALSE;
+
+                /* Counted already, or left out by the date filter */
+                if (l == 1 && IsInHistory(res->result_id))
                     match = FALSE;
 
                 /* Profile-level filters */

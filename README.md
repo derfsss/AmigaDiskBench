@@ -350,7 +350,8 @@ make dist-lha
 
 ## Version History
 
-### v3.74 (Current)
+### v3.76 (Current)
+- **Charts**: the results of the current session were counted twice, once from the Benchmark tab and once from the history. Fixed.
 - **Export to Text**: the columns are as wide as their longest entry, so the table lines up (reported by jabirulo).
 - **S.M.A.R.T.**: the names of 41 more attributes are back. They were in the v2.9 binary release and missing in v2.10.
 - **AmiUpdate**: `AutoInstall` is in the root of the archive, where AmiUpdate looks for it (reported by nbache), and an update keeps the user's icon.
